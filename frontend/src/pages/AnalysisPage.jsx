@@ -98,7 +98,18 @@ export default function AnalysisPage() {
               labelFormatter={(v) => `Wavelength: ${v} nm`}
             />
             {result.detectedImpurities.map((imp, i) => (
-              <ReferenceLine key={i} x={imp.wavelengthStart} stroke="#ef4444" strokeDasharray="4 2" label={{ value: '⚠', fill: '#ef4444', fontSize: 14 }} />
+              <ReferenceLine
+                key={i}
+                x={imp.wavelength ?? imp.wavelengthStart}
+                stroke="#ef4444"
+                strokeWidth={2}
+                strokeDasharray="6 4"
+                label={{
+                  value: '⚠',
+                  fill: '#ef4444',
+                  fontSize: 14
+                }}
+              />
             ))}
             <Line type="monotone" dataKey="intensity" stroke="#22c55e" strokeWidth={2} dot={false} />
           </LineChart>
@@ -118,17 +129,16 @@ export default function AnalysisPage() {
                 {severityIcon[imp.severity] || severityIcon.Medium}
                 <div className="flex-1">
                   <p className="text-white text-sm font-medium">{imp.name}</p>
-                  <p className="text-slate-400 text-xs mt-0.5">Wavelength: {imp.wavelengthStart} – {imp.wavelengthEnd} nm</p>
+                  <p className="text-slate-400 text-xs mt-0.5">Wavelength: {imp.wavelength ?? imp.wavelengthStart} nm</p>
                 </div>
                 <div className="text-right">
                   <span className="text-xs text-slate-400">Confidence</span>
                   <p className="text-white font-bold text-sm">{imp.confidence}%</p>
                 </div>
-                <span className={`px-2 py-1 rounded text-xs font-semibold ${
-                  imp.severity === 'Critical' ? 'bg-red-500/20 text-red-400' :
-                  imp.severity === 'High' ? 'bg-orange-500/20 text-orange-400' :
-                  'bg-yellow-500/20 text-yellow-400'
-                }`}>{imp.severity}</span>
+                <span className={`px-2 py-1 rounded text-xs font-semibold ${imp.severity === 'Critical' ? 'bg-red-500/20 text-red-400' :
+                    imp.severity === 'High' ? 'bg-orange-500/20 text-orange-400' :
+                      'bg-yellow-500/20 text-yellow-400'
+                  }`}>{imp.severity}</span>
               </div>
             ))}
           </div>
